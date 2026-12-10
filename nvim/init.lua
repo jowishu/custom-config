@@ -31,6 +31,9 @@ require("lazy").setup({
   require("plugins.formatting"),
   require("plugins.svnj"),
   require("plugins.codecompanion"),
+},
+{
+  performance = { rtp = { reset = false } }
 })
 
 vim.lsp.log.set_level("ERROR")

@@ -24,6 +24,8 @@ return { -- Highlight, edit, and navigate code
       "ssh_config",
       "git_config",
       "xml",
+      "html",
+      "latex"
     })
 
     local group = vim.api.nvim_create_augroup(
@@ -49,6 +51,8 @@ return { -- Highlight, edit, and navigate code
         "sshconfig",
         "gitconfig",
         "xml",
+        "html",
+        "latex"
       },
       callback = function(event)
         -- 解析器尚未安装完成或不支持该文件时，保留原有行为。
