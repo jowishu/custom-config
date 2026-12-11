@@ -3,56 +3,52 @@
 该仓库包含了我日常使用的 Neovim 的配置文件, 主要目录说明如下:
 
 ```text
-├── after
-│   └── queries                     ## 对 cpp 和 Python 启用拼写检查
+├── after                           ## rutimepath 之后补充或覆盖先前的配置, 针对 cpp 和 Python 的高亮
+│   └── queries
 │       ├── cpp
+│       │   └── highlights.scm
 │       └── python
+│           └── highlights.scm
 ├── colors                          ## 配色方案, 暗色系
 │   └── distinguished.vim
-├── ftplugin                        ## 针对 llvm-ir, machine-ir 和 tablegen 文件类型加载时被触发
+├── ftplugin                        ## 针对 llvm-ir, machine-ir 和 tablegen 等 filetype 加载
 │   ├── llvm.vim
 │   ├── mir.vim
 │   └── tablegen.vim
 ├── indent                          ## 针对 llvm-ir 的缩进设置
 │   └── llvm.vim
+├── lua                             ## neovim 的 lua 核心配置
+│   ├── core                        ## 核心选项配置
+│   │   ├── autocmd.lua             # 针对不同文件类型的自动命令
+│   │   ├── colortheme.lua          # 配色方案
+│   │   ├── keymaps.lua             # 快捷键统一配置
+│   │   ├── options.lua             # Common neovim options 设置
+│   │   └── snippets.lua            # snippets 配置
+│   └── plugins                     ## 常用插件
+│       ├── autocmp.lua             # 代码补全插件
+│       ├── codecompanion.lua       # Neovim AI 助手插件
+│       ├── formatting.lua          # 代码格式化插件, 支持不同编程语言的格式化
+│       ├── gitsigns.lua            # 和 git 相关的符号
+│       ├── indent-blankline.lua    # 文件内代码 indent 插件
+│       ├── lsp.lua                 # lsp 相关配置
+│       ├── lualine.lua             # neovim 状态栏配置插件
+│       ├── luasnip.lua             # snippets 插件
+│       ├── md-render.lua           # markdown 渲染
+│       ├── misc.lua                # 一些不需要复杂配置的插件, fugitive, autopairs, todo-comments etc.
+│       ├── neo-tree.lua            # 侧边目录树
+│       ├── svnj.lua                # svn 插件
+│       ├── telescope.lua           # telescope, 主要是做模糊查找的
+│       └── treesitter.lua          treesitter, 语法高亮
+├── syntax                          ## 特定类型文件的语法高亮, 来自 llvm 仓库
+│   ├── fbs.vim
+│   ├── llvm.vim
+│   ├── machine-ir.vim
+│   ├── mir.vim
+│   └── tablegen.vim
 ├── init.lua                        ## Neovim 的 Lua 配置入口文件
-├── lazy-lock.json
-├── lua
-│   ├── core
-│   │   ├── autocmd.lua             ## 针对不同文件类型的自动命令
-│   │   ├── colortheme.lua          ## 启用上面的配色方案
-│   │   ├── keymaps.lua             ## 快捷键集中存放的文件
-│   │   ├── options.lua             ## Common neovim options 设置
-│   │   └── snippets.lua            ## snippets 设置
-│   └── plugins                     ## 插件目录
-│       ├── autocmp.lua             ## 代码补全插件
-│       ├── bigfile.lua             ## 大文件显示插件, 文件超过一定大小会 disable 语法高亮
-│       ├── codecompanion.lua       ## Neovim AI 助手插件
-│       ├── formatting.lua          ## 代码格式化插件, 支持不同编程语言的格式化
-│       ├── gitsigns.lua            ## 和 git 相关的符号
-│       ├── md-render.lua           ## Markdown 文件渲染插件
-│       ├── indent-blankline.lua    ## 文件内代码 indent 插件
-│       ├── leetcode.lua            ## leetcode 刷题插件
-│       ├── lsp.lua                 ## lsp 相关配置
-│       ├── lualine.lua             ## neovim 状态栏配置插件
-│       ├── luasnip.lua             ## snippets 插件
-│       ├── misc.lua                ## 一些不需要复杂配置的插件, fugitive, autopairs, todo-comments etc.
-│       ├── neo-tree.lua            ## 侧边目录树
-│       ├── svnj.lua                ## SVN 操作
-│       ├── telescope.lua           ## telescope, 主要是做模糊查找的
-│       └── treesitter.lua          ## treesitter, 语法高亮
 ├── minimal-vimrc                   ## 采用 vimscript 实现的 minimal vimrc, 提供常用配置 
-├── prompts                         ## 为 codecompanion 自定义实现的 prompts
-│   ├── CodeExplain.md
-│   ├── CodeFix.md
-│   └── CodeTest.md
-├── README.md
-└── syntax                          ## 特定类型文件的语法高亮, 来自 llvm 仓库
-    ├── fbs.vim
-    ├── llvm.vim
-    ├── machine-ir.vim
-    ├── mir.vim
-    └── tablegen.vim
+├── nvim-pack-lock.json             ## zpack.nvim 插件管理的 lock 文件
+└── README.md
 ```
 
 ## 如何使用
