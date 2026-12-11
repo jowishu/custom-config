@@ -8,7 +8,6 @@ return { -- Highlight, edit, and navigate code
     ts.setup()
 
     ts.install({
-      "c",
       "cpp",
       "python",
       "cuda",
@@ -19,7 +18,6 @@ return { -- Highlight, edit, and navigate code
       "toml",
       "json",
       "tablegen",
-      "markdown",
       "proto",
       "ssh_config",
       "git_config",
