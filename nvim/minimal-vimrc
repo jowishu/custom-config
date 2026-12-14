@@ -36,6 +36,16 @@ set noswapfile             " disable swap file
 set mouse=a
 colorscheme desert
 
+" 调暗 Shell 注释，便于和变量名区分
+highlight shComment gui=NONE guifg=#808080 cterm=NONE
+if &t_Co >= 256
+  highlight shComment ctermfg=244
+elseif &t_Co >= 16
+  highlight shComment ctermfg=DarkGray
+else
+  highlight shComment ctermfg=Gray
+endif
+
 " 跳转到上次文件打开时的位置
 augroup resCur
   autocmd!
