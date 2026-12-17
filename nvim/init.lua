@@ -18,7 +18,7 @@ require("zpack").setup({
   require("plugins.misc"),
   require("plugins.md-render"),
   require("plugins.formatting"),
-  require("plugins.svnj"),
+  -- require("plugins.svnj"),
   require("plugins.codecompanion"),
 })
 

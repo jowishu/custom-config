@@ -21,10 +21,10 @@ return {
   {
     "preservim/tagbar"
   },
-  {
-    -- intelligently reopens files at your last edit position.
-    "farmergreg/vim-lastplace"
-  },
+  -- {
+  --   -- intelligently reopens files at your last edit position.
+  --   "farmergreg/vim-lastplace"
+  -- },
   {
     -- vim-go
     "fatih/vim-go"

@@ -5,10 +5,10 @@ return {
   dependencies = {
     -- Automatically install LSPs and related tools to stdpath for Neovim
     -- NOTE: Must be loaded before dependants
-    {"williamboman/mason.nvim"},
+    {"mason-org/mason.nvim"},
 
     -- Useful status updates for LSP.
-    "williamboman/mason-lspconfig.nvim",
+    "mason-org/mason-lspconfig.nvim",
 
     -- NOTE: `opts = {}` is the same as calling `require('fidget').setup({})`
     {"j-hui/fidget.nvim", opts = {}},
